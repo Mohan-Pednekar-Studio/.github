@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected.
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you saw and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Do …
+        3. Observe …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: App version, release or commit, if known.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Relevant device, operating system, browser, toolchain or runtime.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots or sanitized logs, if helpful. Do not include secrets or personal data.
