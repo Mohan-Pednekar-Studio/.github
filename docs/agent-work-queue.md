@@ -52,6 +52,15 @@ move existing open PRs/legacy branches, break existing selectors, or override
 a provider's supported naming policy. The separate `agent-claims/` prefix
 describes the semantic lock role, not the worker.
 
+For merged implementation PRs, use GitHub's built-in automatic deletion of the
+actual merged PR head branch, where separately enabled and verified. Never use
+a claim ref as a PR head; it remains immutable. Do not delete active work, claim
+refs, protected/default or release branches, rename older branches, force-push,
+or blanket-delete historical branches. The weekly branch audit is read-only:
+identify and report stale/non-merged branches and anomalies for coordinator
+review, not automatic deletion. This document does not change the per-repo
+setting or create/change an audit schedule.
+
 ### Verified singleton fallback (active until the multi-offer pilot is approved)
 
 - The scrum master admits an issue to exactly one lane: one ready label and no
@@ -95,7 +104,12 @@ the separate pilot below. Keep the singleton fallback for everything else.
 1. **Admission:** the scrum master records an authenticated coordinator
    receipt in the actual issue: numeric repository ID, issue number, unique
    monotonically increasing generation, eligible lanes, scope, dependencies,
-   exclusions, acceptance criteria and current protected base SHA. Confirm the
+   exclusions, acceptance criteria and current protected base SHA. Keep public
+   offers, claims, progress and release receipts to nonsecret operational
+   metadata only. Never publish private provider session/access URLs, secrets,
+   credentials, personal data, quota details or private run logs/evidence;
+   retain those only where appropriate in a verified private Project or with
+   the authorized coordinator. Confirm the
    issue is open, unblocked, has no existing implementation owner, branch,
    active PR or legacy queue reservation, and all participating providers
    have included quota available; a worker rechecks its own allowance before
@@ -126,11 +140,16 @@ the separate pilot below. Keep the singleton fallback for everything else.
 3. **Record the winner:** the winning worker re-reads the exact current offer,
    dependencies, claim ref, and implementation PRs. If anything has changed,
    do not edit; report the won-but-stale claim for coordinator resolution. Post
-   one authenticated claim receipt (repository/issue/generation, worker lane
-   and provider session, dispatcher, base/head SHA, exact ref, confirmed 201 and
-   proposed purpose-named isolated implementation branch, and provider request
-   ID/evidence if available) before work begins. The scrum master verifies that
-   receipt, records the sole winning lane in the Project Agent field, removes or
+   one authenticated public-safe claim receipt (repository/issue/generation,
+   worker lane, nonsecret opaque claim/session receipt ID, dispatcher, base/head
+   SHA, exact ref, confirmed 201 and proposed purpose-named isolated implementation
+   branch) before work begins. Keep private session URLs and provider request
+   evidence for the authorized coordinator or verified private Project, not the
+   public issue. The scrum master verifies the trusted provider's distinct
+   session/request evidence binding that worker to this exact create-only result;
+   providers may share one GitHub login, so a public comment or login alone does
+   not establish authorization or ownership. The scrum master records the sole
+   winning lane in the Project Agent field, removes or
    retires the other offer labels, and marks only the winner active, preserving
    unrelated labels. The worker waits for that exact verified ownership record
    before editing. Missing/ambiguous receipts or
@@ -152,8 +171,10 @@ unfinished work to a fresh offer, for example on quota exhaustion or a real
 blocker. The worker stops implementation on that generation before requesting
 release and records an authenticated request containing its exact current
 claim receipt/generation, progress and completed checks, branch/head and
-existing PR (or none), remaining work/blocker, and proposed eligible target
-or request for an open offer. It does not unilaterally grant authority, change
+existing PR (or none), a public-safe description of remaining work/blocker, and
+proposed eligible target or request for an open offer. Keep sensitive blocker
+details, quota state and private provider session/request evidence private.
+It does not unilaterally grant authority, change
 priority, assign a new worker, or continue once release is accepted.
 
 Only the scrum master, acting as the single release coordinator, validates
@@ -180,8 +201,12 @@ keep independent work moving.
   policies, and that the protected default branch has no worker bypass.
   Inspect actual App/adapter permissions and use only the already approved
   least-privilege provider-native connection that can make create-only requests
-  and distinguish HTTP 201 from existing refs/errors. No new access from this
-  document.
+  and distinguish HTTP 201 from existing refs/errors. Prove each lane's trusted,
+  distinct provider receipt can bind the winning worker/session to the exact
+  claim generation and 201 result even when agents share the same GitHub login.
+  A forged or duplicate public receipt or matching username without that
+  proof must fail closed; no private session URL or request evidence is exposed
+  to public issues. No new access from this document.
 - Initial read-only source inventory of the prior Antigravity PanchaTarka
   pilot repository at `40b95afe5e701a7c58403606ef5e9b10a955f8d9`: all five
   local workflows were inspected. CI and static web push filters are
