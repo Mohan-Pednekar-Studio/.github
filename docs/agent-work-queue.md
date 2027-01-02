@@ -107,9 +107,11 @@ the separate pilot below. Keep the singleton fallback for everything else.
    exclusions, acceptance criteria and current protected base SHA. Keep public
    offers, claims, progress and release receipts to nonsecret operational
    metadata only. Never publish private provider session/access URLs, secrets,
-   credentials, personal data, quota details or private run logs/evidence;
-   retain those only where appropriate in a verified private Project or with
-   the authorized coordinator. Confirm the
+   credentials, personal data, quota details or private run logs/evidence.
+   Never collect or store credentials in queue records, even private ones.
+   Necessary private session/request evidence and other sensitive operational
+   details go only to the authorized coordinator or verified private Project.
+   Confirm the
    issue is open, unblocked, has no existing implementation owner, branch,
    active PR or legacy queue reservation, and all participating providers
    have included quota available; a worker rechecks its own allowance before
